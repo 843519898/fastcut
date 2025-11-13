@@ -1,0 +1,174 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+android {
+    namespace "com.chanke.creation"
+    compileSdkVersion flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        // 启用核心库脱糖
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+        main.jniLibs.srcDirs += 'src/main/jniLibs'
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId "com.chanke.creation"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
+        minSdkVersion 29
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+
+        signingConfigs {
+            release {
+                keyAlias 'chanxuanByChanyu'
+                keyPassword 'xm2022chanyu'
+                storeFile file('chanxuan.jks')
+                storePassword 'xm2022chanyu'
+            }
+        }
+
+         flavorDimensions "channel"
+
+         productFlavors {
+             chankuaijian {
+                 dimension "channel"
+                 resValue "string", "umeng_channel", "chankuaijian"
+             }
+             honor {
+                 dimension "channel"
+                 resValue "string", "umeng_channel", "honor"
+             }
+             huawei {
+                 dimension "channel"
+                 resValue "string", "umeng_channel", "huawei"
+             }
+             xiaomi {
+                 dimension "channel"
+                 resValue "string", "umeng_channel", "xiaomi"
+             }
+             oppo {
+                 dimension "channel"
+                 resValue "string", "umeng_channel", "oppo"
+             }
+             vivo {
+                 dimension "channel"
+                 resValue "string", "umeng_channel", "vivo"
+             }
+             qq {
+                 dimension "channel"
+                 resValue "string", "umeng_channel", "qq"
+             }
+         }
+
+        buildTypes {
+            release {
+                shrinkResources true //开启资源压缩
+                minifyEnabled true //开启混淆
+                zipAlignEnabled true //k对齐
+                signingConfig signingConfigs.release
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            }
+            debug {
+                minifyEnabled false
+                signingConfig signingConfigs.release
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            }
+        }
+    }
+
+    flutter {
+        source '../..'
+    }
+
+    repositories {
+        flatDir {
+            dirs 'libs'
+        }
+        // 抖音开放平台SDK仓库
+        maven { url 'https://artifact.bytedance.com/repository/AwemeOpenSDK' }
+    }
+
+    dependencies {
+        // 添加脱糖库依赖，更新版本至少为 2.1.4
+        coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+
+        implementation 'androidx.core:core-ktx:1.12.0'
+        implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+        implementation "androidx.appcompat:appcompat:1.6.1"
+
+        // 阿里云一键登录SDK - 使用本地aar文件
+        implementation(name: 'auth_number_product-2.13.2.1-log-online-standard-cuum-release', ext: 'aar')
+        implementation(name: 'logger-2.2.1-release', ext: 'aar')
+        implementation(name: 'main-2.2.1-release', ext: 'aar')
+
+        // 抖音开放平台SDK
+        implementation 'com.bytedance.ies.ugc.aweme:opensdk-china-external:0.2.0.9'
+        implementation 'com.bytedance.ies.ugc.aweme:opensdk-common:0.2.0.9'
+
+        // JSON处理库（阿里云SDK需要）
+        implementation 'com.alibaba.fastjson2:fastjson2:2.0.51.android5'
+        // MediaCodec 和视频处理相关
+        implementation 'androidx.media:media:1.6.0'
+
+        // 图片加载库，用于贴纸和边框
+        implementation 'com.github.bumptech.glide:glide:4.16.0'
+        
+        // 友盟基础库
+        implementation 'com.umeng.umsdk:common:9.8.7'
+        implementation 'com.umeng.umsdk:asms:1.8.7.2'
+        implementation 'com.umeng.umsdk:apm:2.0.4'
+        
+        // 友盟推送基础库
+        implementation 'com.umeng.umsdk:push:6.7.4'
+        
+        // 支付宝SDK - 仅Android平台使用，确保iOS构建时不包含
+        implementation 'com.alipay.sdk:alipaysdk-android:15.8.16'
+        
+        // 注意：厂商通道可能会引起构建警告，如不需要可以注释掉
+         implementation 'com.umeng.umsdk:xiaomi-umengaccs:2.2.0'
+         implementation 'com.umeng.umsdk:xiaomi-push:6.0.1'
+         implementation 'com.umeng.umsdk:huawei-umengaccs:2.2.0'
+         implementation 'com.umeng.umsdk:oppo-umengaccs:2.2.0'
+         implementation 'com.umeng.umsdk:vivo-umengaccs:2.2.0'
+         implementation 'com.umeng.umsdk:honor-umengaccs:2.2.0'
+    }
+}

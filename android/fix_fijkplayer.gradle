@@ -1,0 +1,72 @@
+// 修复 fijkplayer 插件的 build.gradle 文件
+// 这个脚本会在构建时自动修复 fijkplayer 插件的 namespace 问题
+// 注意：由于我们使用的是本地plugins/fijkplayer，不需要修复pub.dev版本
+
+def fixFijkplayerBuildGradle() {
+    // 注释掉pub.dev版本的修复，因为我们使用本地插件
+    // def fijkplayerPath = "${System.getProperty('user.home')}/.pub-cache/hosted/pub.dev/fijkplayer-0.11.0/android/build.gradle"
+    // def fijkplayerFile = new File(fijkplayerPath)
+    
+    println "使用本地 fijkplayer 插件 (plugins/fijkplayer)，跳过 pub.dev 版本的修复"
+    
+    // 检查本地插件是否存在
+    def localFijkplayerPath = "${rootProject.projectDir}/../plugins/fijkplayer/android/build.gradle"
+    def localFijkplayerFile = new File(localFijkplayerPath)
+    
+    if (localFijkplayerFile.exists()) {
+        println "本地 fijkplayer 插件配置正常: $localFijkplayerPath"
+    } else {
+        println "警告：本地 fijkplayer 插件未找到: $localFijkplayerPath"
+    }
+    
+    /*
+    // 原来的修复逻辑 - 已注释
+    if (fijkplayerFile.exists()) {
+        def content = fijkplayerFile.text
+        
+        // 检查是否已经有 namespace 配置
+        if (!content.contains('namespace')) {
+            // 在 android 块中添加 namespace
+            def androidBlockStart = content.indexOf('android {')
+            if (androidBlockStart != -1) {
+                def newContent = content.substring(0, androidBlockStart + 8) + 
+                               '\n    namespace "com.befovy.fijkplayer"' +
+                               content.substring(androidBlockStart + 8)
+                
+                fijkplayerFile.text = newContent
+                println "已修复 fijkplayer build.gradle 文件，添加了 namespace 配置"
+            }
+        } else {
+            println "fijkplayer build.gradle 文件已经包含 namespace 配置"
+        }
+
+        // 修复 compileSdkVersion
+        if (!content.contains('compileSdkVersion 34')) {
+            content = content.replaceAll(/compileSdkVersion \d+/, 'compileSdkVersion 34')
+            fijkplayerFile.text = content
+            println "已修复 fijkplayer build.gradle 文件，更新了 compileSdkVersion 到 34"
+        }
+
+        // 添加资源前缀以避免 lStar 问题
+        def resDir = new File("${System.getProperty('user.home')}/.pub-cache/hosted/pub.dev/fijkplayer-0.11.0/android/src/main/res/values")
+        if (!resDir.exists()) {
+            resDir.mkdirs()
+        }
+        def stylesFile = new File(resDir, "styles.xml")
+        if (!stylesFile.exists()) {
+            stylesFile.text = '''<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="FijkTheme" parent="@android:style/Theme.NoTitleBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>'''
+            println "已创建 styles.xml 文件"
+        }
+    } else {
+        println "未找到 fijkplayer build.gradle 文件: $fijkplayerPath"
+    }
+    */
+}
+
+// 在项目配置阶段执行修复
+fixFijkplayerBuildGradle() 

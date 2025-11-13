@@ -1,0 +1,52 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.3.0'
+    }
+}
+
+// 应用 fijkplayer 修复脚本
+apply from: 'fix_fijkplayer.gradle'
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // 阿里云官方仓库
+        maven {
+            url 'https://maven.aliyun.com/repository/public'
+            allowInsecureProtocol = false
+        }
+        maven {
+            url 'https://oss.sonatype.org/content/repositories/snapshots/'
+            allowInsecureProtocol = false
+        }
+        // 阿里云移动推送和号码认证服务的仓库
+        maven {
+            url 'https://artifacts.aliyun.com/repository/public'
+            allowInsecureProtocol = false
+        }
+        // 友盟SDK仓库
+        maven { 
+            url 'https://repo1.maven.org/maven2/'
+            allowInsecureProtocol = false
+        }
+        maven { 
+            url 'https://dl.bintray.com/umsdk/release'
+            allowInsecureProtocol = false
+        }
+    }
+}
+
+rootProject.buildDir = "../build"
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

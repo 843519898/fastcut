@@ -1,0 +1,194 @@
+name: flutter_module
+description: A new Flutter project.
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+version: 2.0.9+29
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_phoenix: ^1.1.1
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  dio: ^5.8.0
+  provider: ^6.1.5
+  flutter_screenutil: 5.9.3
+  jh_debug: 2.0.1
+  ana_page_loop: ^1.0.1
+  shared_preferences: 2.3.2 # 持久性存储
+  synchronized: 3.2.0
+  ota_update: 7.0.1
+  package_info_plus: 8.0.2 # app相关信息获取
+  url_launcher: 6.3.0
+  permission_handler: 11.3.1 # 权限
+  fluttertoast: 8.2.12
+  device_info_plus: 10.1.2
+  video_player: 2.10.0
+  path_provider: ^2.1.2
+  file_picker: ^8.0.6
+  cupertino_icons: ^1.0.8
+  flutter_svg: ^2.0.10
+  pinput: ^5.0.1
+  crypto: ^3.0.5 # 用于生成随机字符串
+  fijkplayer:
+    path: plugins/fijkplayer
+  wechat_assets_picker: ^9.7.0
+  photo_manager: ^3.7.1
+  visibility_detector: ^0.4.0+2
+
+  # 微信登录和分享
+  fluwx: 5.7.0
+  #    path: plugins/fluwx # 使用本地修改版本的fluwx插件
+  share_plus:
+    ^10.1.2
+
+    # 支付相关依赖
+  # iOS支付 - 仅支持Apple Pay和内购
+  in_app_purchase: ^3.2.3 # iOS内购和Google Play支付
+  pay: ^2.0.0 # Apple Pay和Google Pay统一接口
+
+  # ali_auth_local: # 阿里云一键登录本地版本 (真实功能) - 暂时移除
+  #   path: plugins/ali_auth_local
+  sign_in_with_apple: ^7.0.1 # Apple登录
+  object_mapper: ^1.2.1
+  just_audio: ^0.9.36
+  ffmpeg_kit_flutter:
+    path: ffmpeg_kit_flutter
+  #  ffmpeg_kit_flutter_new: ^2.0.0
+
+  webview_flutter: ^4.4.2 # 使用最新稳定版本
+  open_file: ^3.5.10 # 打开预览文件
+  image_picker: ^1.1.2 # 图片选择(可选)
+  video_thumbnail: ^0.5.3 # 视频缩略图本地打包报错无法使用
+  encrypt: ^5.0.3 # 加密工具包
+  cached_network_image: ^3.3.0 # 网络图片缓存
+  fl_chart: ^1.0.0
+  flutter_inappwebview: ^6.0.0
+  # intl: ^0.20.2 # 国际化和日期格式化 - 由 flutter_localizations 提供
+  image_gallery_saver: # 本地版本
+    path: plugins/image_gallery_saver_local
+  #  flutter_inapp_purchase: ^5.6.2
+  flutter_store_kit: ^1.0.2
+  flutter_spinkit: ^5.2.1
+  connectivity_plus: ^5.0.2 # 使用最新版本
+  characters: ^1.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+# fluwx配置 - iOS严禁支付功能，Android通过原生代码实现支付
+fluwx:
+  no_pay: false # iOS严禁支付功能，Android可通过原生代码调用微信SDK实现支付
+  app_id: wx13a49ae41339b64e
+  universal_link: https://h5app.chanxuan.com/kjapp/
+
+# The following section is specific to Flutter.
+flutter:
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in the
+  # material Icons class.
+  uses-material-design: true
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - asset/
+    - shaders/
+    - asset/images/updateVersion/
+    - asset/images/home/
+    - asset/images/tabs/
+    - asset/images/video/
+    - asset/images/login/
+    - asset/onekeylogin/
+    - assets/payment_configurations/
+    - asset/LUT/
+    - asset/GIF/
+    - asset/borderImage/
+  #  - images/a_dot_burr.jpeg
+  #  - images/a_dot_ham.jpeg
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/assets-and-images/#resolution-aware.
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/assets-and-images/#from-packages
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  fonts:
+    - family: eye_icon
+      fonts:
+        - asset: asset/fonts/EyeIcon.ttf
+    - family: pingfangregular
+      fonts:
+        - asset: asset/fonts/pingfangregular.ttf
+    - family: a134300335ac14adda1876c146ee56297
+      fonts:
+        - asset: asset/fonts/a134300335ac14adda1876c146ee56297.ttf
+    - family: a26ff745be97747f2a8e7328d2c571f26
+      fonts:
+        - asset: asset/fonts/a26ff745be97747f2a8e7328d2c571f26.ttf
+    - family: a298bbb70d82a4f13be7d31bade3d0d78
+      fonts:
+        - asset: asset/fonts/a298bbb70d82a4f13be7d31bade3d0d78.ttf
+    - family: a29c26f39e418481090619fd5c7a16341
+      fonts:
+        - asset: asset/fonts/a29c26f39e418481090619fd5c7a16341.ttf
+    - family: a3e77d1fe14014361b9a5f01031c53ec7
+      fonts:
+        - asset: asset/fonts/a3e77d1fe14014361b9a5f01031c53ec7.ttf
+    - family: a83f088de3fdf4a81921ad34b4f18337e
+      fonts:
+        - asset: asset/fonts/a83f088de3fdf4a81921ad34b4f18337e.ttf
+    - family: a88ee3cb17ffa4e3fa736d3a4ef69d68f
+      fonts:
+        - asset: asset/fonts/a88ee3cb17ffa4e3fa736d3a4ef69d68f.ttf
+    - family: a989bd74852a348e292ca1d3922de5aa0
+      fonts:
+        - asset: asset/fonts/a989bd74852a348e292ca1d3922de5aa0.ttf
+    - family: aabecdc31f8ed42bfa01f83354f23223f
+      fonts:
+        - asset: asset/fonts/aabecdc31f8ed42bfa01f83354f23223f.ttf
+    - family: ab9151ff4fa56422bbf4efc8378f72bed
+      fonts:
+        - asset: asset/fonts/ab9151ff4fa56422bbf4efc8378f72bed.ttf
+    - family: ac4112fe7e43c46fca25411dfa1bb3caa
+      fonts:
+        - asset: asset/fonts/ac4112fe7e43c46fca25411dfa1bb3caa.ttf
+    - family: ac447d171cde94289a43c24a5d5fc20d7
+      fonts:
+        - asset: asset/fonts/ac447d171cde94289a43c24a5d5fc20d7.ttf
+    - family: acb69b6b1490c4f28b3247e4bb8a43ca1
+      fonts:
+        - asset: asset/fonts/acb69b6b1490c4f28b3247e4bb8a43ca1.ttf
+    - family: af43fb34dc96c48489f2632bdde43d158
+      fonts:
+        - asset: asset/fonts/af43fb34dc96c48489f2632bdde43d158.ttf
+    - family: af76fb380efa047dfb404d89d19f73c2c
+      fonts:
+        - asset: asset/fonts/af76fb380efa047dfb404d89d19f73c2c.ttf
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/custom-fonts/#from-packages
